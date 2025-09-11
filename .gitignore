@@ -1,0 +1,6 @@
+# Ignore build/dependency/junk files
+.m2/
+*.log
+*.iml
+*.DS_Store
+*.swp
