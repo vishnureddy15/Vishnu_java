@@ -1,0 +1,99 @@
+version: "3.8"
+
+services:
+  serviceregistry:
+    build: ./Service/ServiceRegistry/ServiceRegistry
+    container_name: serviceregistry
+    ports:
+      - "8761:8761"
+    networks:
+      - student-net
+
+  configserver:
+    build: ./Service/CouldConfigServer/CouldConfigServer
+    container_name: configserver
+    ports:
+      - "9091:9091"
+    depends_on:
+      - serviceregistry
+    networks:
+      - student-net
+
+  apigateway:
+    build: ./Service/ApiGateway/ApiGateway
+    container_name: apigateway
+    ports:
+      - "9090:9090"   # external:internal
+    depends_on:
+      - serviceregistry
+      - configserver
+      - studentservice
+      - departmentservice
+    networks:
+      - student-net
+
+  studentservice:
+    build: ./Service/StudentService/StudentService
+    container_name: studentservice
+    ports:
+      - "8092:8092"   # corrected
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/studentdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - serviceregistry
+      - configserver
+      - mysql
+    networks:
+      - student-net
+
+  departmentservice:
+    build: ./Service/DepartmentService/DepartmentService
+    container_name: departmentservice
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/departmentdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - serviceregistry
+      - configserver
+      - mysql
+    networks:
+      - student-net
+
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: studentdb
+      MYSQL_DATABASE: departmentdb
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - student-net
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    restart: always
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mysql
+    networks:
+      - student-net
+
+volumes:
+  mysql_data:
+
+networks:
+  student-net:
+    driver: bridge
+
