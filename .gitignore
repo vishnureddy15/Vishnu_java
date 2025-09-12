@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Allow only the Service directory and its contents, and the compose file + .gitignore itself
+!Service/
+!Service/**
+!docker-compose.yaml
+!.gitignore
