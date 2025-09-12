@@ -1,0 +1,5 @@
+com/tharun/DepartmentService/controller/DepartmentController.class
+com/tharun/DepartmentService/DepartmentServiceApplication.class
+com/tharun/DepartmentService/entity/Department.class
+com/tharun/DepartmentService/repository/DepartmentRepository.class
+com/tharun/DepartmentService/service/DepartmentService.class
