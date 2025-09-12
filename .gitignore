@@ -1,9 +1,0 @@
-# Ignore everything
-*
-
-# Allow only these
-!Service/
-!docker-compose.yaml
-
-# Also allow .gitignore itself
-!.gitignore
